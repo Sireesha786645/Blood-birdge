@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Blood Bridge | Donate. Connect. Save Lives.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Blood Bridge home">
+      <span class="brand-mark">✚</span><span>blood<span class="brand-red">bridge</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#blood-groups" class="nav-link">Blood Groups</a>
+      <a href="#donors" class="nav-link">Donors</a>
+      <a href="#requests" class="nav-link">Requests</a>
+      <a href="#stock" class="nav-link">Blood Stock</a>
+      <a href="#admin" class="nav-link">Admin</a>
+    </nav>
+    <a class="nav-cta" href="#donate">Become a Donor <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> A bridge between donors and hope</div>
+        <h1>One donation.<br><span>A world of</span> difference.</h1>
+        <p class="hero-text">Find blood donors, request help, and see blood bank availability — all in one place. Every connection can make a difference.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#donate">Donate blood <span>→</span></a>
+          <a class="btn btn-light" href="#request">Request blood</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">♥</span> Safe donations start with verified blood banks and medical professionals.</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-card">
+          <div class="drop-icon">♥</div>
+          <div class="hero-card-title">Give blood. Give hope.</div>
+          <div class="hero-card-sub">Your kindness connects lives.</div>
+          <div class="mini-stats"><div><strong id="heroDonors">0</strong><span>Registered donors</span></div><div><strong id="heroUnits">0</strong><span>Demo units in stock</span></div></div>
+        </div>
+        <div class="floating-tag tag-top">✚ &nbsp; Be someone's hero</div>
+        <div class="floating-tag tag-bottom"><span class="green-dot"></span> Community powered</div>
+      </div>
+    </section>
+
+    <section class="stats-strip section">
+      <div class="stat-item"><span class="stat-icon">♙</span><div><strong id="totalDonors">0</strong><span>Registered donors</span></div></div>
+      <div class="stat-item"><span class="stat-icon">♡</span><div><strong id="totalRequests">0</strong><span>Blood requests</span></div></div>
+      <div class="stat-item"><span class="stat-icon">▣</span><div><strong id="totalUnits">0</strong><span>Demo units available</span></div></div>
+      <div class="stat-item"><span class="stat-icon">✚</span><div><strong>8</strong><span>Blood groups tracked</span></div></div>
+    </section>
+
+    <section class="section content-section" id="blood-groups">
+      <div class="section-heading">
+        <div><div class="eyebrow">Know what is available</div><h2>Blood group <span>availability</span></h2><p>View the current sample stock distribution across all eight blood groups.</p></div>
+        <div class="legend"><span class="legend-dot"></span> Share of total stock</div>
+      </div>
+      <div class="blood-grid" id="bloodGrid"></div>
+      <p class="small-note">Percentages show each group's share of the sample inventory, not compatibility or the chance of fulfilling a request.</p>
+    </section>
+
+    <section class="action-band section">
+      <div><div class="eyebrow light-eyebrow">Be part of the bridge</div><h2>A little help can mean everything.</h2><p>Register as a donor or submit a request. The demo stores entries in this browser only.</p></div>
+      <div class="band-actions"><a href="#donate" class="btn btn-white">Register as donor →</a><a href="#request" class="btn btn-outline-white">Request blood</a></div>
+    </section>
+
+    <section class="section split-section" id="donors">
+      <div class="section-heading"><div><div class="eyebrow">Our donor community</div><h2>Find a <span>donor</span></h2><p>Search the demo donor directory by blood group and city.</p></div></div>
+      <div class="search-panel">
+        <div class="field"><label for="donorSearchGroup">Blood group</label><select id="donorSearchGroup"><option value="">All groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="field"><label for="donorSearchCity">City / location</label><input id="donorSearchCity" placeholder="Enter a city or area"></div>
+        <button class="btn btn-primary" id="searchDonors">Search donors</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Donor</th><th>Blood group</th><th>Location</th><th>Availability</th></tr></thead><tbody id="donorTable"></tbody></table></div>
+      <p class="small-note">For privacy, this demo does not display donor phone numbers publicly. A real deployment needs consent, verification and secure access controls.</p>
+    </section>
+
+    <section class="section form-section" id="donate">
+      <div class="form-intro"><div class="eyebrow">Give the gift of life</div><h2>Become a <span>donor</span></h2><p>Register your interest. A verified blood bank should confirm eligibility and coordinate any donation.</p><div class="form-illustration">♥<span>DONATE</span></div></div>
+      <form class="form-card" id="donorForm">
+        <h3>Donor registration</h3><p class="form-subtitle">Fields marked * are required.</p>
+        <div class="form-grid">
+          <div class="field"><label for="donorName">Full name *</label><input id="donorName" required maxlength="70" placeholder="Your full name"></div>
+          <div class="field"><label for="donorAge">Age *</label><input id="donorAge" required type="number" min="18" max="100" placeholder="18 or above"></div>
+          <div class="field"><label for="donorPhone">Mobile number *</label><input id="donorPhone" required type="tel" maxlength="16" placeholder="Contact number"></div>
+          <div class="field"><label for="donorEmail">Email</label><input id="donorEmail" type="email" placeholder="name@example.com"></div>
+          <div class="field"><label for="donorBlood">Blood group *</label><select id="donorBlood" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="field"><label for="donorCity">City / location *</label><input id="donorCity" required maxlength="80" placeholder="City or area"></div>
+          <div class="field"><label for="lastDonation">Last donation date</label><input id="lastDonation" type="date"></div>
+          <div class="field"><label for="donorAvailability">Availability *</label><select id="donorAvailability" required><option value="">Choose availability</option><option>Available for contact</option><option>Not available currently</option></select></div>
+        </div>
+        <label class="checkline"><input type="checkbox" id="donorConsent" required> I agree to be contacted about donation opportunities. *</label>
+        <button class="btn btn-primary btn-full" type="submit">Submit donor registration →</button>
+        <div class="form-message" id="donorMessage" role="status"></div>
+      </form>
+    </section>
+
+    <section class="section form-section reverse" id="request">
+      <div class="form-intro"><div class="eyebrow">Help starts with a request</div><h2>Request <span>blood</span></h2><p>Submit a request for a blood bank to review. For urgent medical needs, contact the hospital and licensed blood bank directly.</p><div class="form-illustration request-art">✚<span>REQUEST</span></div></div>
+      <form class="form-card" id="requestForm">
+        <h3>Blood request form</h3><p class="form-subtitle">Fields marked * are required.</p>
+        <div class="form-grid">
+          <div class="field"><label for="patientName">Patient name *</label><input id="patientName" required maxlength="70" placeholder="Patient full name"></div>
+          <div class="field"><label for="requestPhone">Contact number *</label><input id="requestPhone" required type="tel" maxlength="16" placeholder="Contact number"></div>
+          <div class="field"><label for="requestBlood">Required blood group *</label><select id="requestBlood" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="field"><label for="requestUnits">Units requested *</label><input id="requestUnits" required type="number" min="1" max="20" placeholder="e.g. 2"></div>
+          <div class="field"><label for="hospitalName">Hospital name *</label><input id="hospitalName" required maxlength="100" placeholder="Hospital / medical centre"></div>
+          <div class="field"><label for="hospitalCity">Hospital location *</label><input id="hospitalCity" required maxlength="100" placeholder="City or area"></div>
+          <div class="field"><label for="requiredDate">Required date *</label><input id="requiredDate" required type="date"></div>
+          <div class="field"><label for="requestUrgency">Priority *</label><select id="requestUrgency" required><option value="">Select priority</option><option>Routine</option><option>Urgent — contact hospital now</option></select></div>
+        </div>
+        <label class="checkline"><input type="checkbox" id="requestConsent" required> I confirm these details are accurate and understand this request needs blood-bank verification. *</label>
+        <button class="btn btn-primary btn-full" type="submit">Submit blood request →</button>
+        <div class="form-message" id="requestMessage" role="status"></div>
+      </form>
+    </section>
+
+    <section class="section content-section" id="requests">
+      <div class="section-heading"><div><div class="eyebrow">Follow the progress</div><h2>Recent blood <span>requests</span></h2><p>Demo request tracking. Status updates are managed in the admin panel.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Blood group</th><th>Units</th><th>Location</th><th>Priority</th><th>Status</th></tr></thead><tbody id="requestTable"></tbody></table></div>
+    </section>
+
+    <section class="section content-section" id="stock">
+      <div class="section-heading"><div><div class="eyebrow">Inventory overview</div><h2>Blood stock <span>management</span></h2><p>Sample inventory for demonstration. Only authorized blood-bank staff should maintain real stock records.</p></div><div class="stock-total"><strong id="stockTotalLarge">0</strong><span>sample units</span></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Blood group</th><th>Available units</th><th>Share</th><th>Stock level</th></tr></thead><tbody id="stockTable"></tbody></table></div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="section-heading"><div><div class="eyebrow">Control centre</div><h2>Admin <span>dashboard</span></h2><p>Demo controls are not protected by a real login. Do not enter real patient or donor data.</p></div><span class="demo-badge">DEMO ADMIN</span></div>
+      <div class="admin-grid">
+        <form class="admin-card" id="stockForm"><h3>Update blood stock</h3><div class="field"><label for="stockGroup">Blood group</label><select id="stockGroup" required><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div><div class="field"><label for="stockChange">Units to add / issue</label><input id="stockChange" type="number" required step="1" placeholder="Use positive to add, negative to issue"></div><div class="field"><label for="stockExpiry">Expiry date (for newly added units)</label><input id="stockExpiry" type="date"></div><button class="btn btn-primary btn-full" type="submit">Update stock</button><div class="form-message" id="stockMessage" role="status"></div></form>
+        <div class="admin-card"><h3>Manage requests</h3><p class="admin-help">Change a submitted request's demo status after review.</p><div class="field"><label for="manageRequest">Select request</label><select id="manageRequest"></select></div><div class="field"><label for="requestStatus">New status</label><select id="requestStatus"><option>Pending review</option><option>Under review</option><option>Referred to blood bank</option><option>Fulfilled</option><option>Closed</option></select></div><button class="btn btn-dark btn-full" id="updateRequestStatus" type="button">Update request status</button><div class="form-message" id="adminMessage" role="status"></div></div>
+        <div class="admin-card full-card"><div class="card-title-row"><div><h3>Expiry & low-stock alerts</h3><p class="admin-help">Alerts use the sample expiry records and configurable threshold.</p></div><div class="field threshold-field"><label for="lowThreshold">Low-stock threshold</label><input id="lowThreshold" type="number" min="0" value="10"></div></div><div id="alertsList" class="alerts-list"></div></div>
+        <div class="admin-card full-card"><div class="card-title-row"><div><h3>Donation history</h3><p class="admin-help">Recent donor registrations in this browser.</p></div><button class="btn btn-light btn-small" id="exportData" type="button">Export demo data ↓</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Blood group</th><th>Location</th><th>Registered</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+      </div>
+      <div class="admin-footer"><button class="text-button" id="resetDemo" type="button">Reset demo data</button><span>Changes are stored in this browser using local storage.</span></div>
+    </section>
+
+    <section class="section safety-section"><div class="safety-icon">✚</div><div><h3>Important safety information</h3><p>This is a student demonstration project, not a licensed blood bank or emergency service. Blood compatibility, donor eligibility, screening, collection, storage, expiry, cross-matching and issuing must be handled by qualified professionals at an authorized blood bank. Never rely on this demo for medical decisions.</p></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">✚</span><span>blood<span class="brand-red">bridge</span></span></a><p>Connecting kindness with communities.</p><div>© <span id="year"></span> Blood Bridge · Student demo project</div></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
